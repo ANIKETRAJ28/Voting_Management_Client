@@ -266,7 +266,7 @@ export function ElectionPage() {
 
   const handleStartVoting = async () => {
     if (election_id === undefined) return;
-    const votingDateTime = new Date(votingEndDateTime).getTime();
+    const votingDateTime = new Date(votingEndDateTime).getTime() / 1000;
     await startVoting(BigInt(election_id), BigInt(votingDateTime));
   };
 

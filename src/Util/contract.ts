@@ -16,11 +16,12 @@ export async function walletClient() {
 }
 
 export async function createElection(title: string) {
+  const currentTimeSeconds = Math.floor(Date.now() / 1000);
   const transactionHash = await writeContract(config, {
     address: getContractAddress(),
     abi: abi,
     functionName: 'createElection',
-    args: [title],
+    args: [title, currentTimeSeconds],
     value: parseEther('0.01'),
   });
   return transactionHash;
@@ -67,11 +68,12 @@ export async function castVote(id: bigint, candidate_address: string) {
 }
 
 export async function finalize(id: bigint) {
+  const currentTimeSeconds = Math.floor(Date.now() / 1000);
   const transactionHash = await writeContract(config, {
     address: getContractAddress(),
     abi: abi,
     functionName: 'changeElectionToFinalizedStage',
-    args: [id],
+    args: [id, currentTimeSeconds],
   });
   return transactionHash;
 }
